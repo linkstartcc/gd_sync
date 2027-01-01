@@ -4,6 +4,8 @@
 
 站点（OAuth 品牌验证用）：首页 https://gd.linkstartcc.cloud/ ，隐私政策 https://gd.linkstartcc.cloud/privacy （`/privacy.html` 会 307 跳到 `/privacy`，填链接用 `/privacy`）。
 
+> 接手开发 / 换 AI 继续做：先看 **[HANDOFF.md](HANDOFF.md)**（项目现状、各扩展 ID 与 OAuth client_id 对照、踩坑、待办）。
+
 ---
 
 ## 一、一次性配置（约 5 分钟）
@@ -106,6 +108,7 @@ node tools\pack.mjs
 | `icons/` | 16 / 48 / 128 图标 |
 | `tools/pack.mjs` | 零依赖 Node 打包脚本：生成可上传商店的 zip |
 | `STORE.md` / `PRIVACY.md` / `PRIVACY.html` / `store/` / `site/` | 上架资料：商店文案与权限说明、隐私政策、商店截图、OAuth 品牌验证用站点页面（`site/index.html`、`site/privacy.html`） |
+| `HANDOFF.md` | 开发交接文档：现状进度、ID 对照、代码要点、踩坑、测试清单、待办 |
 
 - **备份内容**：只抓 `localStorage` 中以 `gdmusic_` 开头的键，值为原始字符串，冻结成一个 JSON 对象（如 `{"gdmusic_fav": "[...]", ...}`）。
 - **恢复逻辑**：先删除本机所有 `gdmusic_` 开头的键，再写入备份里的键值对——保证整份覆盖、不残留旧键。

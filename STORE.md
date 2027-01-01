@@ -1,6 +1,6 @@
 # GD Sync · Chrome Web Store 上架资料包
 
-本文件是提交 Chrome 应用商店时可直接复制粘贴的文案与检查清单，不随扩展打包，仅供上架使用。
+本文件是提交 Chrome 应用商店时可直接复制粘贴的文案与检查清单，不随扩展打包，仅供上架使用。项目整体现状、ID 对照与待办见 `HANDOFF.md`。
 
 ---
 
@@ -132,5 +132,5 @@ OAuth 同意屏幕点「发布应用 / 验证」时，Google 会检查：首页�
 
 ### 备注
 
-- Cloudflare 接手 DNS 后，根域名原有的两条 A 记录（`linkstartcc.cloud`、`www` → `124.222.118.219`，Proxied）不要动，原网站照常运行。
+- Cloudflare 接手 DNS 后，根域名原有的两条 A 记录（`linkstartcc.cloud`、`www` → 指向原网站的源站，Proxied）不要动，原网站照常运行。
 - 备选：如果不想等品牌验证，也可以保持 OAuth 同意屏幕为「测试」状态，把使用者 Gmail 加进「测试用户」（最多 100 个）；Chrome 商店 Unlisted 上架不受影响，只是测试用户约 7 天后需要重新点一次登录授权。
