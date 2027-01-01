@@ -1,4 +1,4 @@
-/* GD sync - popup 逻辑
+/* GD Sync - popup 逻辑
  * 与 background 通信完成 Google 登录 / Drive 读写；通过 chrome.scripting 读写 music.gdstudio.org 的 localStorage。
  */
 
@@ -240,7 +240,7 @@ function loadProfile() {
 
 function showLoginError(e) {
   const msg = (e && e.message) || String(e);
-  console.warn('[GD sync] 登录失败:', msg);
+  console.warn('[GD Sync] 登录失败:', msg);
   const box = $('loginError');
   box.textContent = '登录失败：' + msg + '（当前扩展 ID：' + chrome.runtime.id + '）';
   box.style.display = '';

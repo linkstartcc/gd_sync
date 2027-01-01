@@ -5,7 +5,7 @@
  * 用法（项目根目录执行）：
  *   node tools/pack.mjs
  *
- * 自动读取 manifest.json 的 version，生成 build/GD-sync-<version>.zip。
+ * 自动读取 manifest.json 的 version，生成 build/GD-Sync-<version>.zip。
  * 只打包扩展运行必需的文件，不包含 README / STORE / PRIVACY / store / build / .idea / tools。
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
@@ -109,7 +109,7 @@ const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
 const version = manifest.version;
 const outDir = join(ROOT, 'build');
 if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, `GD-sync-${version}.zip`);
+const outFile = join(outDir, `GD-Sync-${version}.zip`);
 
 const entries = INCLUDE.map((rel) => {
   const abs = join(ROOT, rel);

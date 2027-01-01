@@ -1,4 +1,4 @@
-# GD sync · Chrome Web Store 上架资料包
+# GD Sync · Chrome Web Store 上架资料包
 
 本文件是提交 Chrome 应用商店时可直接复制粘贴的文案与检查清单，不随扩展打包，仅供上架使用。
 
@@ -6,12 +6,12 @@
 
 ## 一、商店基本信息
 
-- **扩展名称**：`GD sync`
+- **扩展名称**：`GD Sync`
 - **简短描述**（商店「摘要」，≤132 字符）：
   > 把 GD 音乐台的收藏、历史、歌单等缓存备份到 Google Drive，在任意电脑上恢复。非官方工具。
 - **详细描述**（商店「说明」）：
 
-  > GD sync 是一个非官方的同步工具，用来把 GD 音乐台（music.gdstudio.org）保存在当前浏览器里的音乐数据备份到你自己的 Google Drive，并在另一台电脑上恢复。
+  > GD Sync 是一个非官方的同步工具，用来把 GD 音乐台（music.gdstudio.org）保存在当前浏览器里的音乐数据备份到你自己的 Google Drive，并在另一台电脑上恢复。
   >
   > 解决的问题：GD 音乐台没有账号体系，收藏、播放列表、播放历史、自建歌单等数据只保存在当前浏览器本地，换电脑或清缓存就会丢失。
   >
@@ -84,12 +84,12 @@ English:
 ## 三、上架前必须完成的配置（按顺序）
 
 1. **注册开发者账号**：https://chrome.google.com/webstore/devconsole ，一次性 5 美元，完成邮箱验证。
-2. **打包上传初版**：在项目根目录执行 `node tools\pack.mjs`，自动生成 `build\GD-sync-<version>.zip`（只含 `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js`、`icons/` 共 8 个文件；zip 根目录就是 `manifest.json`，不带外层文件夹）。也可手动选中这 8 个文件压缩成 zip，详见 `README.md` 第三节「打包」
+2. **打包上传初版**：在项目根目录执行 `node tools\pack.mjs`，自动生成 `build\GD-Sync-<version>.zip`（只含 `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js`、`icons/` 共 8 个文件；zip 根目录就是 `manifest.json`，不带外层文件夹）。也可手动选中这 8 个文件压缩成 zip，详见 `README.md` 第三节「打包」
    （`store/`、`README.md`、`PRIVACY.*`、`STORE.md` 不必打入）
 3. **拿到商店 Item ID**：上传后后台会显示 Item ID（32 位字母，即商店版扩展 ID）。
 4. **重建 OAuth 客户端**：Google Cloud Console → API 和服务 → 凭据 → 新建「Chrome 扩展程序」类型 OAuth 客户端 ID，**项目 ID 填商店 Item ID**；记下新的 client_id。
 5. **替换 client_id**：把 `manifest.json` 里 `oauth2.client_id` 改成第 4 步的新值，并把 `version` 改大（如 `1.0.1`，商店要求新版本号大于已上传版本）→ 执行 `node tools\pack.mjs` 重新打包 → 上传新版本（商店 Item ID 不变）。
-6. **OAuth 同意屏幕**：Google Cloud → OAuth 同意屏幕：应用名 `GD sync`；用户类型外部；发布状态改为 **正式版 / In production**（`drive.file` 属非敏感 scope，无需 Google 审核；若仍是测试状态，除测试用户外的商店用户无法授权）。
+6. **OAuth 同意屏幕**：Google Cloud → OAuth 同意屏幕：应用名 `GD Sync`；用户类型外部；发布状态改为 **正式版 / In production**（`drive.file` 属非敏感 scope，无需 Google 审核；若仍是测试状态，除测试用户外的商店用户无法授权）。
 7. **隐私政策上线**：把 `PRIVACY.html` 传到 GitHub Pages / Gitee Pages / 任意静态托管，得到公开 https 链接，填入商店「隐私权规范」页（页面里的联系邮箱已填为 linkstartcc@gmail.com，发布前确认一致即可）。
 8. **填写商店资料**：名称、摘要、详细描述、类别、语言、图标、截图（`store/screenshot-1280x800.png`）、隐私规范各项声明与权限理由（复制第二节内容）。
 9. **提交审核**：通常几个工作日内出结果。
@@ -99,6 +99,6 @@ English:
 ## 四、注意事项
 
 - **本地解压版与商店版可以并存**：本地开发时用 `manifest.json` 里的 client_id（对应本地扩展 ID），上架版用对应商店 Item ID 的 client_id；两者不要混用，也不要同时把两个扩展都装上测登录（容易串）。
-- **非官方声明**：商店名称用 `GD sync`，已在摘要与详细描述中注明“非官方工具、与站点无隶属关系”，如审核仍问询，可在回复中说明仅作为个人同步工具、不冒充官方。
+- **非官方声明**：商店名称用 `GD Sync`，已在摘要与详细描述中注明“非官方工具、与站点无隶属关系”，如审核仍问询，可在回复中说明仅作为个人同步工具、不冒充官方。
 - **`tabs` 权限已移除**：当前扩展只依赖 `host_permissions` 定位 music.gdstudio.org 标签页（`chrome.tabs.query({url})`、`create`、`get`、`reload`、`remove` 均无需 `tabs` 权限）。如果上架前你想再保守一点，也可以验证一次同步流程确认标签页逻辑正常。
 - **权限变更提示**：后续版本若新增权限，商店审核会多一轮权限说明，尽量保持当前权限集合不变。

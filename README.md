@@ -1,4 +1,4 @@
-# GD sync · Chrome 扩展（非官方 GD 音乐台同步工具）
+# GD Sync · Chrome 扩展（非官方 GD 音乐台同步工具）
 
 把 `music.gdstudio.org` 保存在浏览器 `localStorage` 里、以 `gdmusic_` 开头的全部数据（收藏、播放列表、历史、歌单等）备份到 Google Drive 的固定文件夹 `GDSTUDIO_BackUp` 下的固定文件 `GDSTUDIO_BackUp.json`，并在任意电脑上整份覆盖恢复。
 
@@ -25,12 +25,12 @@
 
 1. 左侧「API 和服务 → OAuth 同意屏幕」
 2. 用户类型选 **外部（External）**，点「创建」
-3. 应用名称填 `GD sync`，用户支持邮箱、开发者联系邮箱都填自己的 Gmail，保存并继续
+3. 应用名称填 `GD Sync`，用户支持邮箱、开发者联系邮箱都填自己的 Gmail，保存并继续
 4. 「范围」这一步不用添加，直接保存并继续
 5. 「测试用户」这一步点「添加用户」，填你自己的 Gmail，保存
 6. （可选但推荐）创建完成后回到 OAuth 同意屏幕页，把「发布状态」改成 **正式版 / In production**：
    - 不发布的话，测试状态下 refresh token 约 **7 天** 就会过期，过期后重新点一次登录即可
-   - 发布后令牌长期有效；未验证应用授权时会出现「Google 尚未验证此应用」，点「高级 → 继续前往 GD sync（不安全）」即可，个人自用无影响
+   - 发布后令牌长期有效；未验证应用授权时会出现「Google 尚未验证此应用」，点「高级 → 继续前往 GD Sync（不安全）」即可，个人自用无影响
 
 ### 4. 创建 OAuth 客户端 ID
 
@@ -72,11 +72,11 @@
 在项目根目录执行：
 
 ```bash
-cd D://CodeProject//WebStorm//gd_sync
+cd D:/CodeProject/WebStorm/gd_sync
 node tools\pack.mjs
 ```
 
-- 脚本会自动读取 `manifest.json` 里的 `version`，生成 `build\GD-sync-<version>.zip`（例如 `build\GD-sync-1.0.1.zip`）
+- 脚本会自动读取 `manifest.json` 里的 `version`，生成 `build\GD-Sync-<version>.zip`（例如 `build\GD-Sync-1.0.1.zip`）
 - 终端会打印 zip 内容，以及 zip 内 `manifest.json` 的 `name`、`version`、`client_id`，方便上传前核对
 - 只使用 Node 内置模块（`zlib.deflateRawSync` + 自行实现 ZIP 结构与 CRC32），不需要 `npm install`
 - **发新版前先把 `manifest.json` 的 `"version"` 改大**（例如 `1.0.2`）再执行；Chrome 应用商店要求新上传的版本号必须大于上一次上传的版本
@@ -87,7 +87,7 @@ node tools\pack.mjs
 
 - **zip 根目录必须直接是 `manifest.json`**，不能多套一层 `gd_sync` 文件夹
 - 不要把 `.git`、`.idea`、`build`、`store`、`tools`、`README.md`、`STORE.md`、`PRIVACY.*` 打进去
-- 文件名建议同样用 `GD-sync-<version>.zip` 放到 `build\` 下，方便区分版本
+- 文件名建议同样用 `GD-Sync-<version>.zip` 放到 `build\` 下，方便区分版本
 
 打包完成后的商店上传流程见 `STORE.md` 第三节。
 
