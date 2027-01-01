@@ -10,7 +10,7 @@
 
 1. Chrome 地址栏打开 `chrome://extensions`
 2. 打开右上角「开发者模式」
-3. 点「加载已解压的扩展程序」，选择本目录 `D:/CodeProject/WebStorm/gd_linkstart`
+3. 点「加载已解压的扩展程序」，选择项目根目录 `D:/CodeProject/WebStorm/gd_sync`（本目录）
 4. 加载后卡片上会显示 **ID**（一串小写字母），复制下来
    - 此时扩展已经装上，但还没配 Google 授权，点开会提示未配置/授权失败，属于正常
    - **以后不要把扩展目录搬走或改名**，否则 ID 会变，需要重新配 OAuth 客户端
@@ -25,12 +25,12 @@
 
 1. 左侧「API 和服务 → OAuth 同意屏幕」
 2. 用户类型选 **外部（External）**，点「创建」
-3. 应用名称填 `GD 音乐台同步`，用户支持邮箱、开发者联系邮箱都填自己的 Gmail，保存并继续
+3. 应用名称填 `GD sync`，用户支持邮箱、开发者联系邮箱都填自己的 Gmail，保存并继续
 4. 「范围」这一步不用添加，直接保存并继续
 5. 「测试用户」这一步点「添加用户」，填你自己的 Gmail，保存
 6. （可选但推荐）创建完成后回到 OAuth 同意屏幕页，把「发布状态」改成 **正式版 / In production**：
    - 不发布的话，测试状态下 refresh token 约 **7 天** 就会过期，过期后重新点一次登录即可
-   - 发布后令牌长期有效；未验证应用授权时会出现「Google 尚未验证此应用」，点「高级 → 继续前往 GD 音乐台同步（不安全）」即可，个人自用无影响
+   - 发布后令牌长期有效；未验证应用授权时会出现「Google 尚未验证此应用」，点「高级 → 继续前往 GD sync（不安全）」即可，个人自用无影响
 
 ### 4. 创建 OAuth 客户端 ID
 
@@ -63,14 +63,46 @@
 
 ---
 
-## 三、实现说明
+## 三、打包（上传到 Chrome 应用商店用）
+
+打包只包含扩展运行必需的 8 个文件：`manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js`、`icons/icon16.png`、`icons/icon48.png`、`icons/icon128.png`。`README.md`、`STORE.md`、`PRIVACY.*`、`store/`、`build/`、`tools/`、`.idea/`、`.git/` 都不打进包里。
+
+### 方式一：Node 脚本（推荐，零依赖，Node ≥ 16）
+
+在项目根目录执行：
+
+```bash
+cd D://CodeProject//WebStorm//gd_sync
+node tools\pack.mjs
+```
+
+- 脚本会自动读取 `manifest.json` 里的 `version`，生成 `build\GD-sync-<version>.zip`（例如 `build\GD-sync-1.0.1.zip`）
+- 终端会打印 zip 内容，以及 zip 内 `manifest.json` 的 `name`、`version`、`client_id`，方便上传前核对
+- 只使用 Node 内置模块（`zlib.deflateRawSync` + 自行实现 ZIP 结构与 CRC32），不需要 `npm install`
+- **发新版前先把 `manifest.json` 的 `"version"` 改大**（例如 `1.0.2`）再执行；Chrome 应用商店要求新上传的版本号必须大于上一次上传的版本
+
+### 方式二：手动压缩
+
+选中 `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js` 和 `icons` 文件夹 → 右键「发送到 → 压缩(zipped)文件夹」。注意：
+
+- **zip 根目录必须直接是 `manifest.json`**，不能多套一层 `gd_sync` 文件夹
+- 不要把 `.git`、`.idea`、`build`、`store`、`tools`、`README.md`、`STORE.md`、`PRIVACY.*` 打进去
+- 文件名建议同样用 `GD-sync-<version>.zip` 放到 `build\` 下，方便区分版本
+
+打包完成后的商店上传流程见 `STORE.md` 第三节。
+
+---
+
+## 四、实现说明
 
 | 文件 | 作用 |
 |---|---|
-| `manifest.json` | MV3 清单：权限（identity / identity.email / storage / scripting / tabs）、OAuth client_id 与 scope |
+| `manifest.json` | MV3 清单：权限（identity / identity.email / storage / scripting）、host 权限、OAuth client_id 与 scope |
 | `background.js` | service worker：Google 登录、Drive 文件夹查找/自动创建、`GDSTUDIO_BackUp.json` 查找/上传/下载 |
 | `popup.html` + `popup.css` + `popup.js` | 弹窗界面与流程；通过 `chrome.scripting` 读写 `music.gdstudio.org` 的 `localStorage` |
 | `icons/` | 16 / 48 / 128 图标 |
+| `tools/pack.mjs` | 零依赖 Node 打包脚本：生成可上传商店的 zip |
+| `STORE.md` / `PRIVACY.md` / `PRIVACY.html` / `store/` | 上架资料：商店文案与权限说明、隐私政策、商店截图 |
 
 - **备份内容**：只抓 `localStorage` 中以 `gdmusic_` 开头的键，值为原始字符串，冻结成一个 JSON 对象（如 `{"gdmusic_fav": "[...]", ...}`）。
 - **恢复逻辑**：先删除本机所有 `gdmusic_` 开头的键，再写入备份里的键值对——保证整份覆盖、不残留旧键。
@@ -82,7 +114,7 @@
 
 ---
 
-## 四、常见问题
+## 五、常见问题
 
 - **点登录报 `bad client id` / `invalid_client`**：manifest 里的 client_id 没换，或 OAuth 客户端类型不是「Chrome 扩展程序」，或填的扩展 ID 和当前加载的不一致。
 - **授权后立刻报 403 / 找不到文件夹**：确认 Google Drive API 已启用、OAuth 同意屏幕里已把自己的 Gmail 加为测试用户。

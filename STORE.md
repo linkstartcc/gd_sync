@@ -84,12 +84,11 @@ English:
 ## 三、上架前必须完成的配置（按顺序）
 
 1. **注册开发者账号**：https://chrome.google.com/webstore/devconsole ，一次性 5 美元，完成邮箱验证。
-2. **打包上传初版**：在项目根目录把以下文件打成 zip（`manifest.json` 必须在 zip 根目录，不要带外层文件夹）：
-   `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js`、`icons/`
+2. **打包上传初版**：在项目根目录执行 `node tools\pack.mjs`，自动生成 `build\GD-sync-<version>.zip`（只含 `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js`、`icons/` 共 8 个文件；zip 根目录就是 `manifest.json`，不带外层文件夹）。也可手动选中这 8 个文件压缩成 zip，详见 `README.md` 第三节「打包」
    （`store/`、`README.md`、`PRIVACY.*`、`STORE.md` 不必打入）
 3. **拿到商店 Item ID**：上传后后台会显示 Item ID（32 位字母，即商店版扩展 ID）。
 4. **重建 OAuth 客户端**：Google Cloud Console → API 和服务 → 凭据 → 新建「Chrome 扩展程序」类型 OAuth 客户端 ID，**项目 ID 填商店 Item ID**；记下新的 client_id。
-5. **替换 client_id**：把 `manifest.json` 里 `oauth2.client_id` 改成第 4 步的新值 → 重新打包 → 上传新版本（商店 Item ID 不变）。
+5. **替换 client_id**：把 `manifest.json` 里 `oauth2.client_id` 改成第 4 步的新值，并把 `version` 改大（如 `1.0.1`，商店要求新版本号大于已上传版本）→ 执行 `node tools\pack.mjs` 重新打包 → 上传新版本（商店 Item ID 不变）。
 6. **OAuth 同意屏幕**：Google Cloud → OAuth 同意屏幕：应用名 `GD sync`；用户类型外部；发布状态改为 **正式版 / In production**（`drive.file` 属非敏感 scope，无需 Google 审核；若仍是测试状态，除测试用户外的商店用户无法授权）。
 7. **隐私政策上线**：把 `PRIVACY.html` 传到 GitHub Pages / Gitee Pages / 任意静态托管，得到公开 https 链接，填入商店「隐私权规范」页（页面里的联系邮箱已填为 linkstartcc@gmail.com，发布前确认一致即可）。
 8. **填写商店资料**：名称、摘要、详细描述、类别、语言、图标、截图（`store/screenshot-1280x800.png`）、隐私规范各项声明与权限理由（复制第二节内容）。
