@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GD 音乐台同步</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup" id="popup">
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="#fff" stroke-width="2"/><circle cx="16.5" cy="16" r="2.5" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div class="brand-name">GD 音乐台同步</div>
+    </div>
+    <div class="topbar-right">
+      <button class="ghost-btn" id="logoutBtn" style="display:none">退出登录</button>
+      <div class="netbar" id="netbar">
+        <span class="net-spin"></span>
+        <span class="net-msg">检测中…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0-1. 网络检测中 -->
+  <section class="view active" id="view-checking">
+    <div class="checking">
+      <div class="spin"></div>
+      <div class="checking-title">正在检测网络环境</div>
+      <div class="checking-desc">同步需要访问 Google 服务，请稍候…</div>
+    </div>
+  </section>
+
+  <!-- 0-2. 网络不可用（此时不显示登录入口） -->
+  <section class="view" id="view-offline">
+    <div class="offline">
+      <div class="offline-art">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <path d="M7 18h10.2a3.8 3.8 0 0 0 .7-7.53A5.5 5.5 0 0 0 7.3 9.2 4.4 4.4 0 0 0 7 18Z" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M4.5 4.5l15 15" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="offline-title">网络无法连接 Google</div>
+      <div class="offline-desc">同步功能需要访问 Google 账号与云盘服务，请检查网络或代理设置后重试。</div>
+      <div class="offline-hosts">
+        <div class="host-row"><code>accounts.google.com</code><span class="host-bad" id="hostAccounts">无法访问</span></div>
+        <div class="host-row"><code>www.googleapis.com</code><span class="host-bad" id="hostApis">无法访问</span></div>
+      </div>
+      <button class="btn btn-primary" id="offlineRetryBtn">重新检测</button>
+    </div>
+  </section>
+
+  <!-- 1. 未登录 -->
+  <section class="view" id="view-login">
+    <div class="login-hero">
+      <div class="hero-art">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+          <path d="M7 18h10.2a3.8 3.8 0 0 0 .7-7.53A5.5 5.5 0 0 0 7.3 9.2 4.4 4.4 0 0 0 7 18Z" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 11v5m0-5-1.8 1.8M12 11l1.8 1.8" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.2" stroke="#2563eb" stroke-width="2"/><circle cx="16.5" cy="16" r="2.2" stroke="#2563eb" stroke-width="2"/></svg>
+        </div>
+      </div>
+      <div class="login-title">同步你的音乐数据</div>
+      <div class="login-desc">登录 Google 账号，把 GD 音乐台缓存备份至 Google Drive，可在任意电脑上恢复。</div>
+      <button class="google-btn" id="loginBtn">
+        <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 41.4 44 36 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        使用 Google 账号登录
+      </button>
+      <div class="login-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" stroke="#8a919f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#8a919f" stroke-width="1.8"/></svg>
+        仅访问 Google Drive 中授权的备份文件夹及文件。
+      </div>
+      <div class="login-error" id="loginError" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- 2. 准备中 / 检查云端 -->
+  <section class="view" id="view-provision">
+    <div class="provision">
+      <div class="spin"></div>
+      <div class="provision-title" id="provisionTitle">正在准备云端同步</div>
+      <div class="provision-sub" id="provisionSub">请稍候…</div>
+      <div class="steps" id="provisionSteps"></div>
+    </div>
+  </section>
+
+  <!-- 3. 主界面 -->
+  <section class="view" id="view-main">
+    <div class="body">
+      <div class="account-row">
+        <div class="avatar" id="accountAvatar">G</div>
+        <div class="account-info">
+          <div class="account-mail" id="accountMail">已登录的 Google 账号</div>
+          <div class="account-status"><span class="dot"></span>已连接 Google 云端硬盘</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">备份文件夹</span>
+          <span class="fixed-tag">固定</span>
+        </div>
+        <div class="folder-line">
+          <div class="folder-ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.6l2 2.2h7A2.2 2.2 0 0 1 20.5 9.4v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z" fill="#2563eb"/></svg>
+          </div>
+          <div class="folder-text">
+            <div class="folder-name">GDSTUDIO_BackUp</div>
+            <div class="folder-path">我的云端硬盘 / GDSTUDIO_BackUp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">备份文件</span>
+        </div>
+        <div id="cloudFileBlock"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btnUpload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 16V5m0 0-4.5 4.5M12 5l4.5 4.5M4.5 19h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          同步到云端
+        </button>
+        <button class="btn btn-secondary" id="btnDownload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v11m0 0 4.5-4.5M12 16l-4.5-4.5M4.5 19h15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          同步到本地
+        </button>
+      </div>
+
+      <div class="last-sync" id="lastSync"></div>
+    </div>
+  </section>
+
+  <!-- 浮层：覆盖确认 -->
+  <div class="overlay dim" id="ov-confirm">
+    <div class="sheet">
+      <div class="sheet-icon">
+        <div class="circle ok" id="confirmIconWrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 4.2v5m0 3.1h.01" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="sheet-title" id="confirmTitle">同步到云端？</div>
+      <div class="sheet-desc" id="confirmDesc"></div>
+      <div class="warn-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 8.5v5m0 3.2h.01M10.3 3.9 2.9 17a1.6 1.6 0 0 0 1.4 2.4h15.4a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-2.8 0Z" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="confirmWarn"></span>
+      </div>
+      <div class="sheet-btns">
+        <button class="btn btn-secondary" id="confirmCancelBtn">取消</button>
+        <button class="btn btn-danger" id="confirmOkBtn">覆盖并同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮层：进度 -->
+  <div class="overlay" id="ov-progress">
+    <div class="progress-box">
+      <div class="progress-spinner"><div class="spin"></div></div>
+      <div class="progress-title" id="progTitle">正在同步到云端</div>
+      <div class="progress-sub" id="progSub">请勿关闭弹窗…</div>
+      <div class="steps" id="progSteps"></div>
+    </div>
+  </div>
+
+  <!-- 浮层：结果 -->
+  <div class="overlay" id="ov-result">
+    <div class="sheet">
+      <div class="result-icon">
+        <div class="circle ok" id="resultCircle">
+          <svg id="resultSvg" width="24" height="24" viewBox="0 0 24 24" fill="none"></svg>
+        </div>
+      </div>
+      <div class="sheet-title" id="resultTitle">已同步到云端</div>
+      <div class="sheet-desc" id="resultDesc"></div>
+      <div class="sheet-btns" id="resultBtns"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
