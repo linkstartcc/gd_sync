@@ -1,4 +1,4 @@
-/* GD 音乐台同步 - background service worker
+/* GD sync - background service worker
  * 负责：Google 登录（chrome.identity）、Google Drive 文件夹与备份文件的查找/创建/上传/下载。
  */
 

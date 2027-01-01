@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "GD 音乐台同步",
+  "name": "GD sync",
   "version": "1.0.0",
-  "description": "把 GD 音乐台保存在浏览器里的数据备份到 Google Drive，并在任意电脑上恢复。",
+  "description": "非官方工具：把 GD 音乐台保存在浏览器里的收藏、历史、歌单等缓存备份到 Google Drive，可在任意电脑上恢复。",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "GD 音乐台同步",
+    "default_title": "GD sync",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -24,8 +24,7 @@
     "identity",
     "identity.email",
     "storage",
-    "scripting",
-    "tabs"
+    "scripting"
   ],
   "host_permissions": [
     "https://music.gdstudio.org/*",

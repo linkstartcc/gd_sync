@@ -1,4 +1,4 @@
-# GD 音乐台同步 · Chrome 扩展
+# GD sync · Chrome 扩展（非官方 GD 音乐台同步工具）
 
 把 `music.gdstudio.org` 保存在浏览器 `localStorage` 里、以 `gdmusic_` 开头的全部数据（收藏、播放列表、历史、歌单等）备份到 Google Drive 的固定文件夹 `GDSTUDIO_BackUp` 下的固定文件 `GDSTUDIO_BackUp.json`，并在任意电脑上整份覆盖恢复。
 
