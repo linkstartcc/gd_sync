@@ -2,6 +2,8 @@
 
 把 `music.gdstudio.org` 保存在浏览器 `localStorage` 里、以 `gdmusic_` 开头的全部数据（收藏、播放列表、历史、歌单等）备份到 Google Drive 的固定文件夹 `GDSTUDIO_BackUp` 下的固定文件 `GDSTUDIO_BackUp.json`，并在任意电脑上整份覆盖恢复。
 
+站点（OAuth 品牌验证用）：首页 https://gd.linkstartcc.cloud/ ，隐私政策 https://gd.linkstartcc.cloud/privacy （`/privacy.html` 会 307 跳到 `/privacy`，填链接用 `/privacy`）。
+
 ---
 
 ## 一、一次性配置（约 5 分钟）
@@ -42,7 +44,7 @@
 ### 5. 把客户端 ID 填进扩展
 
 1. 用编辑器打开项目根目录的 `manifest.json`
-2. 把 `"client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com"` 里的占位符换成第 4 步的客户端 ID（保留引号）
+2. `manifest.json` 里的 `oauth2.client_id` 填第 4 步的客户端 ID（当前仓库里已填好商店版 client_id；若看到占位符 `YOUR_CLIENT_ID...` 才需要替换）
 3. 回到 `chrome://extensions`，在扩展卡片上点「重新加载」图标
 
 ---
@@ -76,17 +78,17 @@ cd D:/CodeProject/WebStorm/gd_sync
 node tools\pack.mjs
 ```
 
-- 脚本会自动读取 `manifest.json` 里的 `version`，生成 `build\GD-Sync-<version>.zip`（例如 `build\GD-Sync-1.0.1.zip`）
+- 脚本会自动读取 `manifest.json` 里的 `version`，生成 `build\GD-Sync-<version>.zip`（例如当前 `build\GD-Sync-1.0.3.zip`）
 - 终端会打印 zip 内容，以及 zip 内 `manifest.json` 的 `name`、`version`、`client_id`，方便上传前核对
 - 只使用 Node 内置模块（`zlib.deflateRawSync` + 自行实现 ZIP 结构与 CRC32），不需要 `npm install`
-- **发新版前先把 `manifest.json` 的 `"version"` 改大**（例如 `1.0.2`）再执行；Chrome 应用商店要求新上传的版本号必须大于上一次上传的版本
+- **发新版前先把 `manifest.json` 的 `"version"` 改大**（当前是 `1.0.3`，下次改 `1.0.4`）再执行；Chrome 应用商店要求新上传的版本号必须大于上一次上传的版本
 
 ### 方式二：手动压缩
 
 选中 `manifest.json`、`background.js`、`popup.html`、`popup.css`、`popup.js` 和 `icons` 文件夹 → 右键「发送到 → 压缩(zipped)文件夹」。注意：
 
 - **zip 根目录必须直接是 `manifest.json`**，不能多套一层 `gd_sync` 文件夹
-- 不要把 `.git`、`.idea`、`build`、`store`、`tools`、`README.md`、`STORE.md`、`PRIVACY.*` 打进去
+- 不要把 `.git`、`.idea`、`build`、`store`、`site`、`tools`、`README.md`、`STORE.md`、`PRIVACY.*` 打进去
 - 文件名建议同样用 `GD-Sync-<version>.zip` 放到 `build\` 下，方便区分版本
 
 打包完成后的商店上传流程见 `STORE.md` 第三节。
@@ -102,7 +104,7 @@ node tools\pack.mjs
 | `popup.html` + `popup.css` + `popup.js` | 弹窗界面与流程；通过 `chrome.scripting` 读写 `music.gdstudio.org` 的 `localStorage` |
 | `icons/` | 16 / 48 / 128 图标 |
 | `tools/pack.mjs` | 零依赖 Node 打包脚本：生成可上传商店的 zip |
-| `STORE.md` / `PRIVACY.md` / `PRIVACY.html` / `store/` | 上架资料：商店文案与权限说明、隐私政策、商店截图 |
+| `STORE.md` / `PRIVACY.md` / `PRIVACY.html` / `store/` / `site/` | 上架资料：商店文案与权限说明、隐私政策、商店截图、OAuth 品牌验证用站点页面（`site/index.html`、`site/privacy.html`） |
 
 - **备份内容**：只抓 `localStorage` 中以 `gdmusic_` 开头的键，值为原始字符串，冻结成一个 JSON 对象（如 `{"gdmusic_fav": "[...]", ...}`）。
 - **恢复逻辑**：先删除本机所有 `gdmusic_` 开头的键，再写入备份里的键值对——保证整份覆盖、不残留旧键。

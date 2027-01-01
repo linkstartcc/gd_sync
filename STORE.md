@@ -88,9 +88,9 @@ English:
    （`store/`、`README.md`、`PRIVACY.*`、`STORE.md` 不必打入）
 3. **拿到商店 Item ID**：上传后后台会显示 Item ID（32 位字母，即商店版扩展 ID）。
 4. **重建 OAuth 客户端**：Google Cloud Console → API 和服务 → 凭据 → 新建「Chrome 扩展程序」类型 OAuth 客户端 ID，**项目 ID 填商店 Item ID**；记下新的 client_id。
-5. **替换 client_id**：把 `manifest.json` 里 `oauth2.client_id` 改成第 4 步的新值，并把 `version` 改大（如 `1.0.1`，商店要求新版本号大于已上传版本）→ 执行 `node tools\pack.mjs` 重新打包 → 上传新版本（商店 Item ID 不变）。
+5. **替换 client_id**：把 `manifest.json` 里 `oauth2.client_id` 改成第 4 步的新值，并把 `version` 改大（当前 `1.0.3`，商店要求新版本号大于已上传版本）→ 执行 `node tools\pack.mjs` 重新打包 → 上传新版本（商店 Item ID 不变）。
 6. **OAuth 同意屏幕**：Google Cloud → OAuth 同意屏幕：应用名 `GD Sync`；用户类型外部；发布状态改为 **正式版 / In production**（`drive.file` 属非敏感 scope，无需 Google 审核；若仍是测试状态，除测试用户外的商店用户无法授权）。
-7. **隐私政策上线**：把 `PRIVACY.html` 传到 GitHub Pages / Gitee Pages / 任意静态托管，得到公开 https 链接，填入商店「隐私权规范」页（页面里的联系邮箱已填为 linkstartcc@gmail.com，发布前确认一致即可）。
+7. **隐私政策上线**：隐私政策已部署在 `https://gd.linkstartcc.cloud/privacy`（见第五节），填入商店「隐私权规范」页即可（页面联系邮箱为 linkstartcc@gmail.com）。
 8. **填写商店资料**：名称、摘要、详细描述、类别、语言、图标、截图（`store/screenshot-1280x800.png`）、隐私规范各项声明与权限理由（复制第二节内容）。
 9. **提交审核**：通常几个工作日内出结果。
 
@@ -102,3 +102,35 @@ English:
 - **非官方声明**：商店名称用 `GD Sync`，已在摘要与详细描述中注明“非官方工具、与站点无隶属关系”，如审核仍问询，可在回复中说明仅作为个人同步工具、不冒充官方。
 - **`tabs` 权限已移除**：当前扩展只依赖 `host_permissions` 定位 music.gdstudio.org 标签页（`chrome.tabs.query({url})`、`create`、`get`、`reload`、`remove` 均无需 `tabs` 权限）。如果上架前你想再保守一点，也可以验证一次同步流程确认标签页逻辑正常。
 - **权限变更提示**：后续版本若新增权限，商店审核会多一轮权限说明，尽量保持当前权限集合不变。
+
+---
+
+## 五、Google OAuth 品牌验证与站点部署（linkstartcc.cloud）
+
+OAuth 同意屏幕点「发布应用 / 验证」时，Google 会检查：首页与隐私政策是否托管在**你自己验证过的域名**下、页面是否公开免登录、首页是否写明应用名 `GD Sync` 与用途、隐私政策是否披露充分（Limited Use、不用于 AI NCII 等）。`github.com` / `github.io` 域名不被接受。
+
+### 当前部署现状（2027-01-01）
+
+- 站点以静态资源 Worker `gd-sync-site` 部署在 Cloudflare，自定义域为子域名 **`gd.linkstartcc.cloud`**（根域名 `linkstartcc.cloud` 另有网站在跑，保持不变，不要给根域名绑 Worker）。
+- 域名 DNS 由 Cloudflare 托管（NS：`daphne.ns.cloudflare.com`、`toby.ns.cloudflare.com`，在腾讯云改的 NS）；后续 DNS 记录都在 Cloudflare 的 `linkstartcc.cloud` → DNS 面板操作，腾讯云不用再动。
+- 站点文件在仓库 `site/` 目录：
+
+| 文件 | 线上地址 |
+|---|---|
+| `site/index.html` | https://gd.linkstartcc.cloud/ （首页，Google 品牌页“应用首页网址”填它） |
+| `site/privacy.html` | https://gd.linkstartcc.cloud/privacy （隐私政策，直接 200；访问 `/privacy.html` 会 307 跳到 `/privacy`） |
+| `site/screenshot.png` | https://gd.linkstartcc.cloud/screenshot.png |
+
+- **Search Console 域名所有权**：已完成。`linkstartcc.cloud` 网域资源验证通过，TXT 记录 `google-site-verification=dNSfHT2As4SG-ALEUYqeED1DveYnXAruU2kNDiovpUc`（Cloudflare DNS 里添加，**不要删**）。
+- **Google Auth Platform 品牌塑造**：已保存——应用名称 `GD Sync`、应用首页 `https://gd.linkstartcc.cloud/`、隐私权政策链接 `https://gd.linkstartcc.cloud/privacy`、已获授权的网域新增 `linkstartcc.cloud`、开发者联系邮箱 `linkstartcc@gmail.com`。
+- **当前状态**：Google 要求域名所有权验证后等待约 24 小时再重试。验证完成时间约为 2027-01-01 22:46，因此 **2027-01-02 22:46 之后**到 Google Auth Platform → 品牌塑造 →「查看问题 / 重新验证」重新提交即可。
+- 验证中心里「数据访问」显示“无需验证”（`drive.file` 非敏感范围）；只需要过品牌验证。
+
+### 日常重新部署站点
+
+改完 `site/` 里的文件后，到 Cloudflare → Workers & Pages → `gd-sync-site` → 用新的 `site` 文件夹重新上传部署（或 New deployment 上传），自定义域 `gd.linkstartcc.cloud` 会继续生效。
+
+### 备注
+
+- Cloudflare 接手 DNS 后，根域名原有的两条 A 记录（`linkstartcc.cloud`、`www` → `124.222.118.219`，Proxied）不要动，原网站照常运行。
+- 备选：如果不想等品牌验证，也可以保持 OAuth 同意屏幕为「测试」状态，把使用者 Gmail 加进「测试用户」（最多 100 个）；Chrome 商店 Unlisted 上架不受影响，只是测试用户约 7 天后需要重新点一次登录授权。

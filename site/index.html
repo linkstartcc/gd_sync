@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GD Sync · 非官方 GD 音乐台同步工具</title>
+<meta name="description" content="GD Sync 是一个 Chrome 扩展，把 GD 音乐台保存在浏览器里的收藏、历史、歌单等数据备份到你自己的 Google Drive，并在其他电脑上恢复。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #1f2329; line-height: 1.7; font-size: 15px; background: #f5f6f8; }
+  a { color: #2563eb; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { background: #fff; border-bottom: 1px solid #e4e7ec; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: #1f2329; text-decoration: none; }
+  .logo { width: 32px; height: 32px; border-radius: 9px; background: #2563eb; display: flex; align-items: center; justify-content: center; }
+  .nav a.link { font-size: 14px; text-decoration: none; margin-left: 20px; color: #5b6270; }
+  .nav a.link:hover { color: #2563eb; }
+  .hero { padding: 56px 0 36px; text-align: center; }
+  .hero .logo-big { width: 72px; height: 72px; border-radius: 20px; background: #2563eb; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 10px 24px rgba(37,99,235,.25); }
+  h1 { font-size: 36px; font-weight: 700; letter-spacing: .3px; margin-bottom: 10px; }
+  .tagline { font-size: 17px; color: #333a46; margin-bottom: 8px; }
+  .unofficial { display: inline-block; font-size: 12.5px; color: #8a5a00; background: #fffbeb; border: 1px solid #fde68a; border-radius: 999px; padding: 3px 12px; margin-bottom: 26px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; background: #2563eb; color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 26px; border-radius: 10px; }
+  .cta:hover { background: #1d4ed8; }
+  .cta-sub { font-size: 12.5px; color: #8a919f; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #e4e7ec; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; }
+  .card h2 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+  .card p { color: #333a46; margin-bottom: 10px; }
+  .card ul { padding-left: 22px; color: #333a46; }
+  .card li { margin: 6px 0; }
+  .shot { background: #fff; border: 1px solid #e4e7ec; border-radius: 16px; padding: 16px; margin-bottom: 22px; text-align: center; }
+  .shot img { max-width: 100%; height: auto; border-radius: 10px; display: block; }
+  .shot .cap { font-size: 12.5px; color: #8a919f; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+  .grid .card { margin-bottom: 0; padding: 22px 22px; }
+  .grid h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
+  .grid p { font-size: 13.5px; color: #5b6270; margin-bottom: 0; }
+  footer { padding: 26px 0 40px; text-align: center; font-size: 12.5px; color: #8a919f; }
+  footer a { color: #5b6270; margin: 0 8px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 30px; } .card { padding: 20px 18px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="#fff" stroke-width="2"/><circle cx="16.5" cy="16" r="2.5" stroke="#fff" stroke-width="2"/></svg></span>
+      GD Sync
+    </a>
+    <nav>
+      <a class="link" href="#about">应用说明</a>
+      <a class="link" href="/privacy.html">隐私政策</a>
+      <a class="link" href="mailto:linkstartcc@gmail.com">联系</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="logo-big"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="#fff" stroke-width="2"/><circle cx="16.5" cy="16" r="2.5" stroke="#fff" stroke-width="2"/></svg></div>
+  <h1>GD Sync</h1>
+  <p class="tagline">把 GD 音乐台保存在浏览器里的音乐数据，备份到你自己的 Google Drive，换台电脑也能一键恢复。</p>
+  <div class="unofficial">非官方工具 · 与 GD 音乐台 / GD Studio 运营方无隶属关系</div><br>
+  <a class="cta" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">在 Chrome 应用商店安装</a>
+  <div class="cta-sub">Chrome 扩展 · Manifest V3 · 仅访问你授权的 Google Drive 文件与 music.gdstudio.org 本地数据</div>
+</section>
+
+<main class="wrap">
+  <div class="shot">
+    <img src="/screenshot.png" alt="GD Sync 扩展界面截图：登录页、主界面与离线提示页">
+    <div class="cap">GD Sync 扩展界面：打开即检测网络，固定文件夹 GDSTUDIO_BackUp / 固定文件 GDSTUDIO_BackUp.json，整份覆盖同步</div>
+  </div>
+
+  <div class="card" id="about">
+    <h2>GD Sync 是做什么的</h2>
+    <p>GD 音乐台（<a href="https://music.gdstudio.org" target="_blank" rel="noopener">music.gdstudio.org</a>）是一个纯前端音乐播放器，它没有账号体系，你的收藏、播放列表、播放历史、自建歌单等数据只保存在当前浏览器里。换一台电脑、换一个浏览器或清理缓存，这些数据就会丢失。</p>
+    <p><strong>GD Sync</strong> 是一个 Chrome 浏览器扩展（Chrome Extension），用于解决这个问题：</p>
+    <ul>
+      <li><strong>同步到云端</strong>：把当前浏览器里 GD 音乐台保存的音乐数据打包为一个 JSON 文件，上传到<strong>你自己的 Google Drive</strong> 的固定文件夹 <code>GDSTUDIO_BackUp</code> 中，固定文件名 <code>GDSTUDIO_BackUp.json</code>；</li>
+      <li><strong>同步到本地</strong>：从你自己的 Google Drive 下载该备份文件，覆盖写入当前浏览器的音乐数据，并自动刷新音乐台页面使其生效；</li>
+      <li>始终只有一个备份文件，整份覆盖、不保留历史版本；文件夹里除该文件之外的其他文件不会被读取、修改或删除。</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>只用你自己的 Google Drive</h3>
+      <p>通过 Google OAuth 2.0 授权，只申请 <code>drive.file</code> 权限范围：只能访问本扩展创建或使用的 <code>GDSTUDIO_BackUp</code> 文件夹与 <code>GDSTUDIO_BackUp.json</code>。开发者没有服务器，不收集、不保存你的任何数据。</p>
+    </div>
+    <div class="card">
+      <h3>只读写音乐台的本地数据</h3>
+      <p>只读写 <code>music.gdstudio.org</code> 站点 <code>localStorage</code> 中以 <code>gdmusic_</code> 开头的键（收藏、播放列表、历史、歌单），不读取浏览历史、其他网站或 Google Drive 中的其他文件。</p>
+    </div>
+    <div class="card">
+      <h3>透明且可控</h3>
+      <p>点击「退出登录」即撤销 OAuth 授权；删除 Google Drive 里的 <code>GDSTUDIO_BackUp.json</code> 即删除云端备份；卸载扩展即清除本地状态。完整说明见<a href="/privacy.html">隐私政策</a>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>数据使用承诺</h2>
+    <p>GD Sync 对从 Google API 接收到的信息（包括 Google 账号授权信息与 Google Drive 文件内容）的使用和转移，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>，包括其中的 Limited Use 要求：仅用于提供和改进本扩展的单一同步功能；不出售；不用于广告；不转让给第三方；不用于训练机器学习或人工智能模型；不用于创建、生成或传播 AI 生成的未经同意的私密图像（AI NCII）；不用于确定信用度或贷款资格。</p>
+  </div>
+
+  <div class="card">
+    <h2>联系我们</h2>
+    <p>对本扩展或其数据处理方式有任何疑问，请发送邮件至 <a href="mailto:linkstartcc@gmail.com">linkstartcc@gmail.com</a>。</p>
+  </div>
+</main>
+
+<footer>
+  <div>GD Sync · 非官方 GD 音乐台同步工具 · 与 GD 音乐台 / GD Studio 运营方无隶属关系</div>
+  <div style="margin-top:6px"><a href="/">首页</a> · <a href="/privacy.html">隐私政策</a> · <a href="mailto:linkstartcc@gmail.com">linkstartcc@gmail.com</a></div>
+</footer>
+
+</body>
+</html>

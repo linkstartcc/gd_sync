@@ -40,6 +40,7 @@ GD Sync（下称“本扩展”）是一个运行在 Chrome 浏览器中的扩�
 - 你的音乐数据只在两个地方产生副本：**你的浏览器本地存储**，以及**你本人的 Google Drive 云端硬盘**。
 - 扩展与 Google Drive 之间的通信全程使用 HTTPS，并由 Google OAuth 2.0 授权（仅申请 `drive.file` 权限范围：只能访问本扩展创建或使用的文件）。
 - 开发者没有任何服务器，因此不存在“数据上传到开发者服务器”的情况，也没有任何第三方数据出售、共享或转让。
+- **Google API 服务用户数据政策（Limited Use）承诺**：本扩展对从 Google API 接收到的信息（包括 Google 账号授权信息与 Google Drive 文件内容）的使用和转移，遵守 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy)，包括其中的 Limited Use 要求：仅将其用于提供和改进本扩展的单一同步功能；不出售；不用于广告；不转让给第三方；不使用其训练机器学习或人工智能模型；不用于创建、生成或传播 AI 生成的未经同意的私密图像（AI NCII）；不用于确定信用度或贷款资格；除为提供或改进本扩展的单一用途所必需外，不用于任何其他目的。
 
 ## 四、Google 账号授权与撤销
 
@@ -55,6 +56,8 @@ GD Sync（下称“本扩展”）是一个运行在 Chrome 浏览器中的扩�
 - **删除云端备份**：在 Google Drive 中删除 `GDSTUDIO_BackUp` 文件夹或其中的 `GDSTUDIO_BackUp.json`。
 - **清除本地数据**：清除 `music.gdstudio.org` 的站点数据，或在扩展内点击「退出登录」并卸载本扩展。
 - 卸载本扩展会一并清除本扩展在 `chrome.storage.local` 中保存的界面状态。
+
+**保留期限**：本扩展不运营任何服务器，不保存任何服务器端数据；浏览器本地仅保留“上次同步时间/方向”状态直至卸载扩展或清除浏览器数据；备份文件 `GDSTUDIO_BackUp.json` 保留在你自己的 Google Drive 中，直至你手动删除。
 
 本扩展不保留任何自身服务器端的数据，因此无需额外申请删除操作。
 
