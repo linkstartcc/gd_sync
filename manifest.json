@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GD Sync",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "非官方工具：把 GD 音乐台保存在浏览器里的收藏、历史、歌单等缓存备份到 Google Drive，可在任意电脑上恢复。",
   "icons": {
     "16": "icons/icon16.png",

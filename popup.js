@@ -10,6 +10,7 @@ const LOCAL_PREFIX = 'gdmusic_';
 
 const state = {
   signedIn: false,
+  folder: null,
   file: null,
   lastSync: null,
   busy: false,
@@ -299,17 +300,19 @@ async function handleLogin() {
 async function enterMainFromStatus(st) {
   clearLoginError();
   state.signedIn = true;
+  state.folder = st.folder || null;
   state.file = st.file || null;
   loadProfile();
   const labels = [
     '已连接 Google Drive',
-    st.folderCreated ? `已创建文件夹 ${FOLDER_NAME}` : `已找到文件夹 ${FOLDER_NAME}`,
-    st.file ? `已读取备份文件 ${FILE_NAME}` : `文件夹里还没有 ${FILE_NAME}`,
+    st.folder ? `已找到文件夹 ${FOLDER_NAME}` : `云端还没有文件夹 ${FOLDER_NAME}`,
+    st.file
+      ? `已读取备份文件 ${FILE_NAME}`
+      : (st.folder ? `文件夹里还没有 ${FILE_NAME}` : '首次「同步到云端」时会自动创建文件夹与备份文件'),
   ];
   await animateProvision(labels);
   renderMain();
   showView('view-main');
-  if (st.folderCreated) toast(`已创建文件夹 ${FOLDER_NAME}`);
 }
 
 async function animateProvision(labels) {
@@ -335,6 +338,7 @@ async function handleLogout() {
     await send({ type: 'logout' });
   } catch (e) { /* 忽略 */ }
   state.signedIn = false;
+  state.folder = null;
   state.file = null;
   state.lastSync = null;
   chrome.storage.local.remove('lastSync');
@@ -358,8 +362,10 @@ function renderMain() {
         </div>
         <span class="card-label" style="color:var(--success);display:flex;align-items:center;gap:4px"><span class="dot"></span>已备份</span>
       </div>`;
-  } else {
+  } else if (state.folder) {
     block.innerHTML = `<div class="empty-cloud">文件夹里还没有 ${FILE_NAME}，点击「同步到云端」会自动创建这个备份文件。</div>`;
+  } else {
+    block.innerHTML = `<div class="empty-cloud">云端还没有 ${FOLDER_NAME} 文件夹，点击「同步到云端」会自动创建文件夹和备份文件 ${FILE_NAME}。</div>`;
   }
 
   $('btnDownload').disabled = !file || state.busy;
@@ -531,6 +537,7 @@ async function runSync(dir) {
 
       setStepActive(dir, 2);
       const st = await send({ type: 'status' });
+      state.folder = (st && st.folder) || state.folder;
       state.file = (st && st.file) || res.file || state.file;
       setStepDone(2);
     } else {

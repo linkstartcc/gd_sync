@@ -46,7 +46,7 @@
     <p>只有在<strong>你主动点击相应按钮</strong>时，本扩展才会读写以下数据：</p>
     <ol>
       <li><strong>Google 账号信息</strong>：你在授权时登录的 Google 账号邮箱地址。仅用于在扩展弹窗中显示当前已连接的账号（邮箱与首字母头像），只在本地展示，不会发送给开发者，也不会用于其他目的。</li>
-      <li><strong>Google Drive 中的备份文件</strong>：仅限本扩展固定使用的文件夹 <code>GDSTUDIO_BackUp</code> 及其中固定名称的备份文件 <code>GDSTUDIO_BackUp.json</code>。点击「同步到云端」时写入该文件（不存在则创建）；点击「同步到本地」时读取该文件。本扩展不会读取、列出、修改或删除你 Google Drive 中的其他任何文件。</li>
+      <li><strong>Google Drive 中的备份文件</strong>：仅限本扩展固定使用的文件夹 <code>GDSTUDIO_BackUp</code> 及其中固定名称的备份文件 <code>GDSTUDIO_BackUp.json</code>。点击「同步到云端」时写入该文件（文件夹或文件不存在时才创建，打开弹窗或登录时不会创建）；点击「同步到本地」时读取该文件。本扩展不会读取、列出、修改或删除你 Google Drive 中的其他任何文件。</li>
       <li><strong>GD 音乐台在浏览器中的本地数据（localStorage）</strong>：仅限 <code>https://music.gdstudio.org</code> 站点下以 <code>gdmusic_</code> 开头的键（对应收藏、播放列表、历史、自建歌单等数据）。「同步到云端」时读取并打包为 JSON 上传；「同步到本地」时用备份内容覆盖这些本地键并刷新音乐台页面。</li>
       <li><strong>扩展本地状态</strong>：仅在浏览器本地（<code>chrome.storage.local</code>）保存“上次同步时间/方向”等界面状态，不离开浏览器。</li>
     </ol>

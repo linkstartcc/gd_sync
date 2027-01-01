@@ -87,9 +87,10 @@ function escapeQ(s) {
 async function findFolder() {
   const q = `name='${escapeQ(FOLDER_NAME)}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
   const res = await driveFetch(
-    `/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)&pageSize=10&spaces=drive`
+    `/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,createdTime)&orderBy=createdTime&pageSize=10&spaces=drive`
   );
   const data = await res.json();
+  // 若有多个同名可见文件夹（历史遗留），固定取最早创建的那个，避免每次随机命中
   return (data.files || [])[0] || null;
 }
 
@@ -150,7 +151,9 @@ async function uploadBackup(content) {
 }
 
 async function fetchBackup() {
-  const { folder } = await ensureFolder();
+  // 只读取，不创建：云端没有文件夹或没有备份文件时直接报错，由界面提示先「同步到云端」
+  const folder = await findFolder();
+  if (!folder) throw new Error('NO_BACKUP_FILE');
   const file = await findBackupFile(folder.id);
   if (!file) throw new Error('NO_BACKUP_FILE');
   const res = await driveFetch(`/drive/v3/files/${file.id}?alt=media`);
@@ -167,12 +170,14 @@ async function getStatus() {
     if (isNetworkMessage((e && e.message) || '')) throw new Error('NET_UNREACHABLE');
     return { signedIn: false };
   }
-  const { folder, created } = await ensureFolder();
-  const file = await findBackupFile(folder.id);
+  // 只查找、不创建：打开弹窗/登录时不再自动建文件夹，避免产生空文件夹或同名重复文件夹；
+  // 文件夹与备份文件只会在用户点「同步到云端」时按需创建。
+  const folder = await findFolder();
+  const file = folder ? await findBackupFile(folder.id) : null;
   return {
     signedIn: true,
-    folder: { id: folder.id, name: folder.name },
-    folderCreated: created,
+    folder: folder ? { id: folder.id, name: folder.name } : null,
+    folderCreated: false,
     file: file || null,
   };
 }

@@ -54,8 +54,9 @@
 0. 点开扩展会先检测能否访问 Google（`www.googleapis.com` + `accounts.google.com`，4 秒超时）：通则显示登录页；不通则显示离线说明页（不出现登录按钮），可点顶栏右侧状态胶囊里的刷新图标或页面上的「重新检测」重试
 1. 点 Chrome 工具栏的扩展图标 → 点「使用 Google 账号登录」→ 在 Google 窗口里允许授权
 2. 自动进入主界面：
-   - 自动查找 Drive 里的 `GDSTUDIO_BackUp` 文件夹，**没有就自动创建**
-   - 自动查找文件夹里的 `GDSTUDIO_BackUp.json`，**没有就显示"还没有"**（此时「同步到本地」禁用，只能先上传）
+   - 打开弹窗/登录时**只查找不创建**：查找 Drive 里的 `GDSTUDIO_BackUp` 文件夹与其中的 `GDSTUDIO_BackUp.json`，没有就显示"还没有"（此时「同步到本地」禁用）
+   - 文件夹和备份文件**只在你点击「同步到云端」时按需创建**（不存在才建），避免一登录就产生空文件夹/同名重复文件夹
+   - 注意：`drive.file` 权限范围下扩展只能看到**它自己这个 OAuth 客户端创建**的文件/文件夹；你在 Drive 网页手动建的 `GDSTUDIO_BackUp` 它看不到，也不会去用
 3. **同步到云端**：读取 `music.gdstudio.org` 的本地数据 → 覆盖上传为 `GDSTUDIO_BackUp.json`
    - 本机没有打开音乐台页面也没关系，扩展会在后台临时开一个标签页读取后关掉
 4. **同步到本地**：下载 `GDSTUDIO_BackUp.json` → 覆盖写入本机 `music.gdstudio.org` 的本地数据 → 自动刷新音乐台页面
